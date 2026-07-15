@@ -151,7 +151,7 @@ fun BusinessCard() {
 
                     ContactButton(
                         icon = Icons.Default.Email,
-                        text = "lindsaymaemontejo@gmail.com",
+                        text = "lindsaymontejo@gmail.com",
                         onClickLabel = "Send an email to Lindsay"
                     )
                 }
