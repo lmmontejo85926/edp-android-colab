@@ -11,27 +11,19 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
 private val DarkColorScheme = darkColorScheme(
-    primary = DarkPrimary,
-    onPrimary = DarkOnPrimary,
-    primaryContainer = DarkPrimaryContainer,
-    secondary = DarkSecondary,
-    surface = DarkSurface,
-    onSurface = DarkOnSurface,
-    onSurfaceVariant = DarkOnSurfaceVariant
-)
-
-private val LightColorScheme = lightColorScheme(
-    primary = LightPrimary,
-    onPrimary = LightOnPrimary,
-    primaryContainer = LightPrimaryContainer,
-    secondary = LightSecondary,
-    surface = LightSurface,
-    onSurface = LightOnSurface,
-    onSurfaceVariant = LightOnSurfaceVariant
+    primary = Color(0xFFFF7A59),
+    onPrimary = Color.White,
+    primaryContainer = Color(0xFF3D231A),
+    onPrimaryContainer = Color(0xFFFFDBCF),
+    secondary = Color(0xFFFFB5A0),
+    surface = Color(0xFF1E1E1E),          // Clean, modern dark surface
+    onSurface = Color(0xFFEEEEEE),        // High contrast text
+    onSurfaceVariant = Color(0xFFB0B0B0), // Secondary text
+    outline = Color(0xFFFF7A59)
 )
 
 val LocalBackgroundGradient = staticCompositionLocalOf<Brush> {
-    Brush.verticalGradient(listOf(Color.White, Color.White))
+    Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent))
 }
 
 @Composable
@@ -39,18 +31,26 @@ fun ProfileTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
-    val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
+    val colorScheme = if (darkTheme) DarkColorScheme else lightColorScheme()
 
-    // Define the custom gradients:
-    // Dark mode: Orange -> Black
-    // Light mode: Orange -> White
+    // Smooth, subtle top glow gradient
     val gradient = if (darkTheme) {
         Brush.verticalGradient(
-            colors = listOf(BrandOrange.copy(alpha = 0.35f), Color(0xFF000000))
+            colors = listOf(
+                Color(0xFFFF5722).copy(alpha = 0.25f),
+                Color(0xFF121212)
+            ),
+            startY = 0f,
+            endY = 900f
         )
     } else {
         Brush.verticalGradient(
-            colors = listOf(BrandOrange.copy(alpha = 0.2f), Color(0xFFFFFFFF))
+            colors = listOf(
+                Color(0xFFFF5722).copy(alpha = 0.15f),
+                Color(0xFFF8F9FA)
+            ),
+            startY = 0f,
+            endY = 900f
         )
     }
 

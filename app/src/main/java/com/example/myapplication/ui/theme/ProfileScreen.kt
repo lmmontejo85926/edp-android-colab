@@ -168,7 +168,7 @@ fun ProfileScreen() {
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
                     StatItem("35", "Posts")
-                    StatItem("33000", "Followers")
+                    StatItem("33K", "Followers")
                     StatItem("1280", "Following")
                 }
             }
