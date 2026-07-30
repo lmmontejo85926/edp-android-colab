@@ -41,12 +41,11 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
 @Composable
 fun ReactiveScreen() {
-    // Part A: Counter state using remember
     var count by remember { mutableStateOf(0) }
 
-    // Part C: Name state using rememberSaveable to survive rotation
     var name by rememberSaveable { mutableStateOf("") }
 
     Column(
@@ -56,7 +55,6 @@ fun ReactiveScreen() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        // Part B: Reactive Greeting
         Text(
             text = if (name.isBlank()) "Hello, stranger!" else "Hello, $name!",
             fontSize = 26.sp,
