@@ -1,0 +1,4 @@
+- [x] Add Material Icons dependencies to `libs.versions.toml`
+- [x] Add Material Icons dependencies to `app/build.gradle.kts`
+- [x] Sync Gradle
+- [x] Verify build
