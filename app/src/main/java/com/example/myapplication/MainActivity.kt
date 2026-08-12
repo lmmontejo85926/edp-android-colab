@@ -10,8 +10,8 @@ import androidx.compose.ui.graphics.Color
 
 // Gawa ng simple Maroon theme colors
 private val MaroonColorScheme = lightColorScheme(
-    primary = Color(0xFF800000),         // Maroon color para sa Buttons & active highlights
-    onPrimary = Color.White,             // Puting text sa loob ng buttons
+    primary = Color(0xFF800000),        
+    onPrimary = Color.White,            
     primaryContainer = Color(0xFF4A0000),
     secondary = Color(0xFF600000)
 )
