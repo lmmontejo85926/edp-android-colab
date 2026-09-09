@@ -72,7 +72,6 @@ fun DishDetailScreen(
         }
     }
 
-
     val editingStep = stepBeingEdited
     if (editingStep != null) {
         EditDialog(
