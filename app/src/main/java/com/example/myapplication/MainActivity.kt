@@ -1,27 +1,60 @@
-package com.example.myapplication
+package edu.liceo.fieldkit
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.lightColorScheme
-import androidx.compose.ui.graphics.Color
-private val MaroonColorScheme = lightColorScheme(
-    primary = Color(0xFF800000),
-    onPrimary = Color.White,
-    primaryContainer = Color(0xFF4A0000),
-    secondary = Color(0xFF600000)
-)
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import edu.liceo.fieldkit.ui.CameraCard
+import edu.liceo.fieldkit.ui.LevelCard
+import edu.liceo.fieldkit.ui.LocationCard
+import edu.liceo.fieldkit.ui.theme.LiceoFieldKitTheme
+
 class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
+
+    override fun onCreate(
+        savedInstanceState: Bundle?
+    ) {
+
         super.onCreate(savedInstanceState)
+
+        enableEdgeToEdge()
+
         setContent {
-            MaterialTheme(
-                colorScheme = MaroonColorScheme
-            ) {
-                Surface {
-                    ProfileScreen()
+
+            LiceoFieldKitTheme {
+
+                Scaffold { inner ->
+
+                    Column(
+                        Modifier
+                            .padding(inner)
+                            .padding(16.dp)
+                            .verticalScroll(
+                                rememberScrollState()
+                            ),
+                        verticalArrangement =
+                            Arrangement.spacedBy(16.dp)
+                    ) {
+
+                        Text(
+                            "LiceoFieldKit",
+                            style =
+                                MaterialTheme.typography
+                                    .headlineSmall
+                        )
+
+                        LevelCard()
+
+                        CameraCard()
+
+                        LocationCard()
+                    }
                 }
             }
         }

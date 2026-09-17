@@ -1,0 +1,2 @@
+- [x] Rename theme in `themes.xml`
+- [x] Verify build
